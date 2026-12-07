@@ -43,7 +43,7 @@ export function BotonUbicacion({
         setCargando(false);
         setError(`No se pudo obtener la ubicación: ${err.message}`);
       },
-      { enableHighAccuracy: true, timeout: 10000 },
+      { enableHighAccuracy: false, timeout: 20000, maximumAge: 60000 },
     );
   }
 
