@@ -8,22 +8,16 @@ import {
 } from "@/app/notas/actions";
 import { BotonUbicacion } from "@/components/BotonUbicacion";
 
-const estadoInicial: EstadoFormularioNota = {
-  error: null,
-};
+const estadoInicial: EstadoFormularioNota = { error: null };
 
 export function FormularioCrearNota() {
   const [estado, accion, pendiente] = useActionState(
     crearNotaAction,
     estadoInicial,
   );
-  const [contenido, setContenido] = useState(estado.valores?.contenido ?? "");
-
-  function agregarUbicacionAlContenido(textoUbicacion: string) {
-    setContenido((prev) =>
-      prev.trim() ? `${prev}\n${textoUbicacion}` : textoUbicacion,
-    );
-  }
+  const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(
+    null,
+  );
 
   return (
     <form action={accion} className="mt-4 flex max-w-xl flex-col gap-4">
@@ -45,15 +39,17 @@ export function FormularioCrearNota() {
         className="rounded border p-2"
       />
       <textarea
+        key={`contenido-${estado.valores?.contenido ?? ""}`}
         name="contenido"
-        value={contenido}
-        onChange={(e) => setContenido(e.target.value)}
+        defaultValue={estado.valores?.contenido ?? ""}
         required
         rows={5}
         placeholder="Contenido"
         className="rounded border p-2"
       />
-      <BotonUbicacion onObtenerUbicacion={agregarUbicacionAlContenido} />
+      <input type="hidden" name="latitud" value={coords?.lat ?? ""} />
+      <input type="hidden" name="longitud" value={coords?.lng ?? ""} />
+      <BotonUbicacion onObtenerUbicacion={setCoords} />
       <div className="flex flex-wrap gap-3">
         <button
           type="submit"

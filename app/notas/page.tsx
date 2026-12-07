@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { obtenerNotas } from "@/lib/notas";
 import { BotonUbicacion } from "@/components/BotonUbicacion";
-
+import { requerirUsuarioId } from "@/lib/auth";
 function formatearFecha(fecha: Date) {
   return fecha.toLocaleDateString("es-MX", {
     day: "numeric",
@@ -16,12 +16,13 @@ async function ContenidoNotas({
 }: {
   searchParams: PageProps<"/notas">["searchParams"];
 }) {
+ const usuarioId = await requerirUsuarioId();
   const resuelto = await searchParams;
   const mostrarArchivadas = resuelto.archivadas === "1";
   const busqueda =
     typeof resuelto.q === "string" ? resuelto.q.trim() : "";
 
-  const notas = await obtenerNotas({
+  const notas = await obtenerNotas(usuarioId,{
     incluirArchivadas: mostrarArchivadas,
     busqueda,
   });

@@ -8,6 +8,5 @@ export function RegistroSW() {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
   }, []);
-
   return null;
 }

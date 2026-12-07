@@ -3,15 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { obtenerNota } from "@/lib/notas";
 import { editarNotaAction } from "@/app/notas/actions";
-
+import { requerirUsuarioId } from "@/lib/auth";
 async function FormularioEditar({
   params,
 }: {
   params: PageProps<"/notas/[id]/editar">["params"];
 }) {
+ const usuarioId = await requerirUsuarioId();
   const { id } = await params;
   const idNum = Number(id);
-  const nota = await obtenerNota(idNum);
+  const nota = await obtenerNota(idNum, usuarioId);
   if (!nota) {
     notFound();
   }

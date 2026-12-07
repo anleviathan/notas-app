@@ -10,7 +10,7 @@ type Coordenadas = {
 export function BotonUbicacion({
   onObtenerUbicacion,
 }: {
-  onObtenerUbicacion?: (texto: string) => void;
+  onObtenerUbicacion?: (coords: Coordenadas) => void;
 }) {
   const [coords, setCoords] = useState<Coordenadas | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -34,16 +34,14 @@ export function BotonUbicacion({
         setCoords(nuevaCoords);
         setCargando(false);
         if (onObtenerUbicacion) {
-          onObtenerUbicacion(
-            `Ubicación: ${nuevaCoords.lat.toFixed(5)}, ${nuevaCoords.lng.toFixed(5)}`,
-          );
+          onObtenerUbicacion(nuevaCoords);
         }
       },
       (err) => {
         setCargando(false);
         setError(`No se pudo obtener la ubicación: ${err.message}`);
       },
-      { enableHighAccuracy: false, timeout: 20000, maximumAge: 60000 },
+      { enableHighAccuracy: true, timeout: 10000 },
     );
   }
 
