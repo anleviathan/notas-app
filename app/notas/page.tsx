@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { obtenerNotas } from "@/lib/notas";
+import { BotonUbicacion } from "@/components/BotonUbicacion";
 
 function formatearFecha(fecha: Date) {
   return fecha.toLocaleDateString("es-MX", {
@@ -50,8 +51,12 @@ async function ContenidoNotas({
         >
           {mostrarArchivadas ? "Ocultar archivadas" : "Mostrar archivadas"}
         </Link>
+     
       </div>
-
+      <div className="mt-4">
+        <BotonUbicacion />
+      </div>
+     
       <form
         method="GET"
         action="/notas"

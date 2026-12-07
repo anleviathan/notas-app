@@ -1,11 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
 import {
   crearNotaAction,
   type EstadoFormularioNota,
 } from "@/app/notas/actions";
+import { BotonUbicacion } from "@/components/BotonUbicacion";
 
 const estadoInicial: EstadoFormularioNota = {
   error: null,
@@ -16,6 +17,13 @@ export function FormularioCrearNota() {
     crearNotaAction,
     estadoInicial,
   );
+  const [contenido, setContenido] = useState(estado.valores?.contenido ?? "");
+
+  function agregarUbicacionAlContenido(textoUbicacion: string) {
+    setContenido((prev) =>
+      prev.trim() ? `${prev}\n${textoUbicacion}` : textoUbicacion,
+    );
+  }
 
   return (
     <form action={accion} className="mt-4 flex max-w-xl flex-col gap-4">
@@ -37,14 +45,15 @@ export function FormularioCrearNota() {
         className="rounded border p-2"
       />
       <textarea
-        key={`contenido-${estado.valores?.contenido ?? ""}`}
         name="contenido"
-        defaultValue={estado.valores?.contenido ?? ""}
+        value={contenido}
+        onChange={(e) => setContenido(e.target.value)}
         required
         rows={5}
         placeholder="Contenido"
         className="rounded border p-2"
       />
+      <BotonUbicacion onObtenerUbicacion={agregarUbicacionAlContenido} />
       <div className="flex flex-wrap gap-3">
         <button
           type="submit"

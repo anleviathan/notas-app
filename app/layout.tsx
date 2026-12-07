@@ -1,20 +1,13 @@
-import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import type { Metadata } from "next";
 import Link from "next/link";
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { RegistroSW } from "@/components/RegistroSW";
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Notas App",
-  description: "App de notas creada con Next.js",
+  description: "Aplicación CRUD de notas con Next.js y PostgreSQL",
 };
 
 export default function RootLayout({
@@ -23,19 +16,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <div className="mx-auto w-full max-w-3xl">
-          <nav className="flex gap-4 px-4 py-4 md:px-8">
-            <Link href="/">Inicio</Link>
-            <Link href="/about">Acerca de</Link>
-            <Link href="/notas">Notas</Link>
+    <html lang="es">
+      <body>
+        <header className="border-b p-4">
+          <nav className="flex gap-4">
+            <Link href="/" className="hover:underline">
+              Inicio
+            </Link>
+            <Link href="/about" className="hover:underline">
+              Acerca de
+            </Link>
+            <Link href="/notas" className="hover:underline">
+              Notas
+            </Link>
           </nav>
-          {children}
-        </div>
+        </header>
+        {children}
+        <RegistroSW />
       </body>
     </html>
   );
