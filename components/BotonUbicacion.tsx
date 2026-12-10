@@ -56,11 +56,10 @@ export function BotonUbicacion({
         {cargando ? "Obteniendo ubicación..." : "Obtener ubicación"}
       </button>
       {coords && (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Latitud: {coords.lat.toFixed(5)} | Longitud:{" "}
-          {coords.lng.toFixed(5)}
-        </p>
-      )}
+  <p className="text-sm text-zinc-600 dark:text-zinc-400">
+    Ubicación obtenida correctamente.
+  </p>
+)}
       {error && <p className="text-sm text-red-600">{error}</p>}
     </div>
   );

@@ -26,19 +26,7 @@ async function Detalle({
           year: "numeric",
         })}
       </p>
-      {nota.latitud !== null && nota.longitud !== null && (
-        <p className="mt-2 text-sm">
-          Ubicación: {nota.latitud.toFixed(5)}, {nota.longitud.toFixed(5)}{" "}
-          <a
-            href={`https://www.openstreetmap.org/?mlat=${nota.latitud}&mlon=${nota.longitud}#map=16/${nota.latitud}/${nota.longitud}`}
-            target="_blank"
-            rel="noreferrer"
-            className="text-blue-600 underline"
-          >
-            Ver en mapa
-          </a>
-        </p>
-      )}
+      
       <div className="mt-6 flex gap-3">
         <Link
           href={`/notas/${nota.id}/editar`}
